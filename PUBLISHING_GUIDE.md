@@ -25,7 +25,7 @@ Go to [GitHub](https://github.com/new) and create a new repository:
 Once you create the repository, GitHub will show you commands. Run these in your terminal:
 
 ```bash
-cd /Users/artielam/Desktop/PDF-to-Obsidian
+cd /path/to/PDF-to-Obsidian
 
 # Add the remote repository (replace YOUR_USERNAME with your GitHub username)
 git remote add origin https://github.com/YOUR_USERNAME/aquinas.git

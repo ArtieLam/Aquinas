@@ -45,6 +45,18 @@ summaries/*.md
 /tmp/
 custom_prompts.json
 
+# Sample books and generated summaries (copyrighted material)
+sample_books/*.pdf
+sample_books/*.epub
+sample_books/*.mobi
+*.json
+!package.json
+!tsconfig.json
+
+# Extracted book content (copyrighted)
+chapters/
+summaries/
+
 # API Keys (just in case)
 .env
 *.key

@@ -83,7 +83,7 @@ Both files download to your browser's **Downloads folder** (usually `~/Downloads
 
 **Backup Location:**
 Files are also saved to the project's `summaries/` directory:
-- `/Users/artielam/Desktop/PDF-to-Obsidian/summaries/`
+- `/path/to/PDF-to-Obsidian/summaries/`
 
 ---
 
