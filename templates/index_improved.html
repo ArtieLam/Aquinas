@@ -731,6 +731,7 @@
         });
 
         function uploadPDF() {
+            console.log('uploadPDF() called');
             const fileInput = document.getElementById('pdf-file');
             const status = document.getElementById('upload-status');
 
@@ -742,13 +743,21 @@
             const formData = new FormData();
             formData.append('pdf', fileInput.files[0]);
             status.innerHTML = '<div class="status-msg status-info">Uploading...</div>';
+            console.log('Starting fetch to /upload');
 
             fetch('/upload', {
                 method: 'POST',
                 body: formData
             })
-            .then(response => response.json())
+            .then(response => {
+                console.log('Received response:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
             .then(data => {
+                console.log('Parsed JSON data:', data);
                 if (data.error) {
                     status.innerHTML = `<div class="status-msg status-error">Error: ${data.error}</div>`;
                 } else {
@@ -769,7 +778,9 @@
                 }
             })
             .catch(error => {
+                console.error('Upload error:', error);
                 status.innerHTML = `<div class="status-msg status-error">Upload failed: ${error.message}</div>`;
+                logAPICall(`Upload failed: ${error.message}`, 'error');
             });
         }
 

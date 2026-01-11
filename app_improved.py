@@ -248,6 +248,75 @@ Focus on:
 Chapter: {chapter_text}
 
 Return JSON with critical analysis elements."""
+    },
+
+    "historical": {
+        "name": "Historical Analysis",
+        "description": "Optimized for history books: tracks figures, events, causation, and consequences",
+        "template": """You are an expert historian analyzing a book chapter. Your task is to extract and organize historical content with emphasis on actors, events, causality, and interpretive debates.
+
+Focus on these key elements:
+1. **Historical figures**: Identify key actors, their roles, and what they did (not full biographies)
+2. **Event sequences**: Build a chronological timeline with dates as specific as the text allows
+3. **Multi-factor causation**: Distinguish between immediate causes (triggers), underlying factors (background conditions), and consequences
+4. **Historiographical context**: Note when the author discusses competing historical interpretations or debates
+5. **Chains of consequences**: Track both immediate and long-term impacts of events
+
+IMPORTANT GUIDELINES:
+- For figures: Include role + actions in THIS chapter's narrative, not comprehensive biography
+- For timeline: Only events directly discussed in the chapter, with dates as specific as the text provides (year, month, season, etc.)
+- For causation: Clearly separate immediate triggers from underlying structural conditions
+- For historiography: Only note debates the author explicitly discusses, don't infer
+- For consequences: Track outcomes at multiple timescales if the author discusses them
+
+Chapter to analyze:
+{chapter_text}
+
+Return a JSON object with the following structure:
+{{
+  "chapter_title": "Title of the chapter",
+  "overview": "2-3 sentences covering: time period discussed, main events, and the chapter's central historical argument",
+  "timeline": [
+    {{
+      "date": "1789" or "Summer 1789" or "1789-1791" (as specific as text allows),
+      "event": "Brief description of what happened",
+      "significance": "Why this event matters in the narrative"
+    }}
+  ],
+  "key_figures": [
+    {{
+      "name": "Person's name",
+      "role": "Their position, title, or group affiliation",
+      "actions": "What they did in this chapter's events",
+      "significance": "Why they mattered to the outcomes discussed"
+    }}
+  ],
+  "sections": [
+    {{
+      "title": "Section heading or main topic",
+      "page_range": "pp. X-Y",
+      "narrative_summary": "What happened in this section and why it's important",
+      "causal_analysis": {{
+        "immediate_causes": ["Direct triggers or precipitating events"],
+        "underlying_factors": ["Long-term conditions, structural factors, or background context that made events possible"],
+        "consequences": ["Short-term and long-term outcomes, impacts, or results"]
+      }},
+      "key_arguments": ["The author's analytical claims about this period/event"]
+    }}
+  ],
+  "historiographical_notes": [
+    {{
+      "debate": "Topic of historical disagreement or competing interpretation",
+      "author_position": "What this book/chapter argues",
+      "alternative_views": "Other interpretations or schools of thought the author discusses"
+    }}
+  ],
+  "key_concepts": ["Important historical terms, ideas, or analytical frameworks used"],
+  "questions_raised": ["Open questions, unresolved issues, or points for further inquiry mentioned by author"],
+  "conclusion": "1-2 sentences on how this chapter advances the book's overall historical argument"
+}}
+
+Ensure all JSON is valid and properly formatted."""
     }
 }
 
